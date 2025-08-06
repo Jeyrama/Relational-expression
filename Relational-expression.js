@@ -44,3 +44,5 @@ Relational.prototype = {
   greaterThan: makeTest(function(a,b){ return a > b; }),
   greaterThanOrEqualTo: makeTest(function(a,b){ return a >= b; })
 };
+
+// or
