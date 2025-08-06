@@ -46,3 +46,25 @@ Relational.prototype = {
 };
 
 // or
+
+function Relational(value) {
+  this.value = value; 
+  this.bool = true; 
+};
+
+Relational.prototype.passed = function() { 
+  return this.bool; 
+};
+
+[ ["equals", "==="],
+  ["notEquals", "!=="],
+  ["lessThan", "<"], 
+  ["lessThanOrEqualTo", "<="],
+  ["greaterThan", ">"],
+  ["greaterThanOrEqualTo", ">="] ].forEach( function(x) { 
+    Relational.prototype[x[0]] = function(value) { 
+      this.bool = this.bool && eval(this.value + x[1] + value);
+      this.value = value;
+      return this;
+    }
+  });
