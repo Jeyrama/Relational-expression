@@ -23,3 +23,24 @@ or even crazy, kinda useless stuff like 1 < 3 > 2 != 4.
 
 
 // Solution
+
+function Relational(value) {
+  this._value = value;
+  this._passed = true;
+}
+let makeTest = function(test) {
+  return function(value) {
+    this._passed = this._passed && test(this._value, value);
+    this._value = value;
+    return this;
+  };
+};
+Relational.prototype = {
+  passed: function(){ return this._passed; },
+  equals: makeTest(function(a,b){ return a === b; }),
+  notEquals: makeTest(function(a,b){ return a !== b; }),
+  lessThan: makeTest(function(a,b){ return a < b; }),
+  lessThanOrEqualTo: makeTest(function(a,b){ return a <= b; }),
+  greaterThan: makeTest(function(a,b){ return a > b; }),
+  greaterThanOrEqualTo: makeTest(function(a,b){ return a >= b; })
+};
