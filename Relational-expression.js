@@ -20,3 +20,6 @@ equivalent to the Mathematical 1 < 2 < 3, or the code (1 < 2) && (2 < 3).
 You could, of course have longer expressions like 1 < 2 < 3 < 4 < 5, 
 or even crazy, kinda useless stuff like 1 < 3 > 2 != 4.
 */
+
+
+// Solution
